@@ -8,8 +8,8 @@
   --ink-soft: #62625e;
   --rule: #dedcd5;
 
-  --measure: 36rem;
-  --gutter: 9rem;
+  --measure: 1fr;
+  --gutter: 11rem;
   --column-gap: 3rem;
 
   color-scheme: light dark;
@@ -30,9 +30,12 @@
   html { scroll-behavior: smooth; }
 }
 
+/* Type grows a little with the screen, so the wide layout stays in proportion. */
+html { font-size: clamp(100%, 0.85rem + 0.3vw, 118.75%); }
+
 body {
   margin: 0;
-  padding: 0 1.5rem 4rem;
+  padding: 0 clamp(1.25rem, 5vw, 4rem) 4rem;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--serif);
@@ -43,11 +46,19 @@ body {
 }
 
 .page {
-  max-width: calc(var(--gutter) + var(--measure) + var(--column-gap));
+  max-width: 82rem;
   margin: 0 auto;
 }
 
 p { margin: 0 0 1rem; text-wrap: pretty; }
+
+/* Body copy is justified, with hyphenation to keep word spacing even. */
+main p,
+main li {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
 p:last-child { margin-bottom: 0; }
 
 h1, h2, h3 { text-wrap: balance; }
@@ -369,6 +380,8 @@ html, body { overflow-x: clip; }
 
 /* ---------- Print ---------- */
 @media print {
+  html { font-size: 100%; }
+
   :root {
     --bg: #fff;
     --ink: #000;
