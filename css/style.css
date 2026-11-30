@@ -302,6 +302,27 @@ html, body { overflow-x: clip; }
   -webkit-user-drag: none;
 }
 
+.gallery figure {
+  position: relative;
+  margin: 0;
+}
+
+.gallery figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2rem 0.875rem 0.625rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+.gallery figcaption span { opacity: 0.8; white-space: nowrap; }
+
 .gallery-btn {
   position: absolute;
   top: calc(2.5rem + 8rem);
