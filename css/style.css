@@ -59,6 +59,16 @@ main li {
   hyphens: auto;
   -webkit-hyphens: auto;
 }
+
+/* On phones the column is too narrow for justified text: align left. */
+@media (max-width: 46rem) {
+  main p,
+  main li {
+    text-align: left;
+    hyphens: manual;
+    -webkit-hyphens: manual;
+  }
+}
 p:last-child { margin-bottom: 0; }
 
 h1, h2, h3 { text-wrap: balance; }
