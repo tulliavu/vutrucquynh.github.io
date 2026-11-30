@@ -264,51 +264,68 @@ li { margin-bottom: 0.2rem; }
 .colophon > * { grid-column: 2; }
 
 /* ---------- Photo strip ---------- */
+html, body { overflow-x: clip; }
+
 .gallery {
-  margin: 0 -1.5rem 2.5rem;
-  overflow: hidden;
+  position: relative;
+  width: 100vw;
+  margin: 0 0 2.5rem calc(50% - 50vw);
   border-top: 1px solid var(--rule);
   padding-top: 2.5rem;
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-          mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
 }
 
-.gallery-track {
-  display: flex;
-  width: max-content;
+.gallery-viewport {
+  overflow-x: auto;
+  scrollbar-width: none;
+  cursor: grab;
+  touch-action: pan-x pan-y;
 }
+.gallery-viewport::-webkit-scrollbar { display: none; }
+.gallery-viewport.dragging { cursor: grabbing; }
+.gallery-viewport:focus-visible { outline-offset: -2px; }
 
 .gallery-set {
   display: flex;
-  gap: 0.75rem;
+  width: max-content;
   margin: 0;
-  padding: 0 0.75rem 0 0;
+  padding: 0;
   list-style: none;
 }
 
+.gallery-set li { flex: none; }
+
 .gallery img {
-  height: 12rem;
+  height: 16rem;
   width: auto;
   max-width: none;
-  border-radius: 4px;
+  user-select: none;
+  -webkit-user-drag: none;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .gallery-track { animation: gallery-scroll 60s linear infinite; }
-  .gallery:hover .gallery-track { animation-play-state: paused; }
+.gallery-btn {
+  position: absolute;
+  top: calc(2.5rem + 8rem);
+  transform: translateY(-50%);
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  -webkit-appearance: none;
+  appearance: none;
+  background: rgba(0, 0, 0, 0.6);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  color: #fff;
+  font: 1.75rem/1 var(--sans);
+  cursor: pointer;
+  z-index: 2;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .gallery { overflow-x: auto; }
-  .gallery-set[aria-hidden="true"] { display: none; }
-}
-
-@keyframes gallery-scroll {
-  to { transform: translateX(-50%); }
-}
+.gallery-btn:hover, .gallery-btn:focus-visible { background: rgba(0, 0, 0, 0.8); }
+.gallery-prev { left: 1rem; }
+.gallery-next { right: 1rem; }
 
 @media (max-width: 46rem) {
-  .gallery img { height: 8.5rem; }
+  .gallery img { height: 11rem; }
+  .gallery-btn { top: calc(2.5rem + 5.5rem); width: 2.25rem; height: 2.25rem; font-size: 1.4rem; }
 }
 
 /* ---------- Narrow ---------- */

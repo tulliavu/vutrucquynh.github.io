@@ -26,7 +26,7 @@
 <meta name="twitter:card" content="summary">
 
 <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=gallery1">
+<link rel="stylesheet" href="css/style.css?v=gallery2">
 
 <script type="application/ld+json">
 {
@@ -291,30 +291,21 @@
   </main>
 
   <div class="gallery" role="region" aria-label="Photos">
-    <div class="gallery-track">
+    <div class="gallery-viewport" tabindex="0">
       <ul class="gallery-set">
-        <li><img src="images/gallery/photo-01.jpg" width="853" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async"></li>
-        <li><img src="images/gallery/photo-02.jpg" width="919" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async"></li>
-        <li><img src="images/gallery/photo-03.jpg" width="853" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async"></li>
-        <li><img src="images/gallery/photo-04.jpg" width="1138" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async"></li>
-        <li><img src="images/gallery/photo-05.jpg" width="960" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async"></li>
-        <li><img src="images/gallery/photo-06.jpg" width="853" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async"></li>
-        <li><img src="images/gallery/photo-07.jpg" width="958" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async"></li>
-        <li><img src="images/gallery/photo-08.jpg" width="480" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async"></li>
-        <li><img src="images/gallery/photo-09.jpg" width="853" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async"></li>
-      </ul>
-      <ul class="gallery-set" aria-hidden="true">
-        <li><img src="images/gallery/photo-01.jpg" width="853" height="640" alt="" loading="lazy" decoding="async"></li>
-        <li><img src="images/gallery/photo-02.jpg" width="919" height="640" alt="" loading="lazy" decoding="async"></li>
-        <li><img src="images/gallery/photo-03.jpg" width="853" height="640" alt="" loading="lazy" decoding="async"></li>
-        <li><img src="images/gallery/photo-04.jpg" width="1138" height="640" alt="" loading="lazy" decoding="async"></li>
-        <li><img src="images/gallery/photo-05.jpg" width="960" height="640" alt="" loading="lazy" decoding="async"></li>
-        <li><img src="images/gallery/photo-06.jpg" width="853" height="640" alt="" loading="lazy" decoding="async"></li>
-        <li><img src="images/gallery/photo-07.jpg" width="958" height="640" alt="" loading="lazy" decoding="async"></li>
-        <li><img src="images/gallery/photo-08.jpg" width="480" height="640" alt="" loading="lazy" decoding="async"></li>
-        <li><img src="images/gallery/photo-09.jpg" width="853" height="640" alt="" loading="lazy" decoding="async"></li>
+        <li><img src="images/gallery/photo-01.jpg" width="853" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async" draggable="false"></li>
+        <li><img src="images/gallery/photo-02.jpg" width="919" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async" draggable="false"></li>
+        <li><img src="images/gallery/photo-03.jpg" width="853" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async" draggable="false"></li>
+        <li><img src="images/gallery/photo-04.jpg" width="1138" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async" draggable="false"></li>
+        <li><img src="images/gallery/photo-05.jpg" width="960" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async" draggable="false"></li>
+        <li><img src="images/gallery/photo-06.jpg" width="853" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async" draggable="false"></li>
+        <li><img src="images/gallery/photo-07.jpg" width="958" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async" draggable="false"></li>
+        <li><img src="images/gallery/photo-08.jpg" width="480" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async" draggable="false"></li>
+        <li><img src="images/gallery/photo-09.jpg" width="853" height="640" alt="Photo of Quynh with colleagues and friends" loading="lazy" decoding="async" draggable="false"></li>
       </ul>
     </div>
+    <button class="gallery-btn gallery-prev" type="button" aria-label="Previous photos">&lsaquo;</button>
+    <button class="gallery-btn gallery-next" type="button" aria-label="Next photos">&rsaquo;</button>
   </div>
 
   <footer class="colophon">
@@ -324,5 +315,6 @@
 
 </div>
 
+<script src="scripts/gallery.js?v=1" defer></script>
 </body>
 </html>
