@@ -267,7 +267,12 @@ li { margin-bottom: 0.2rem; }
   color: var(--ink-soft);
 }
 
-.colophon > * { grid-column: 2; }
+.colophon {
+  display: block;
+  text-align: center;
+}
+
+.colophon p { margin: 0 0 0.5rem; }
 
 /* ---------- Photo strip ---------- */
 html, body { overflow-x: clip; }
@@ -370,7 +375,6 @@ html, body { overflow-x: clip; }
   }
 
   section > h2 { margin: 0; }
-  .colophon > * { grid-column: 1; }
 }
 
 /* ---------- Print ---------- */
