@@ -263,6 +263,54 @@ li { margin-bottom: 0.2rem; }
 
 .colophon > * { grid-column: 2; }
 
+/* ---------- Photo strip ---------- */
+.gallery {
+  margin: 0 -1.5rem 2.5rem;
+  overflow: hidden;
+  border-top: 1px solid var(--rule);
+  padding-top: 2.5rem;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.gallery-track {
+  display: flex;
+  width: max-content;
+}
+
+.gallery-set {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0 0.75rem 0 0;
+  list-style: none;
+}
+
+.gallery img {
+  height: 12rem;
+  width: auto;
+  max-width: none;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-track { animation: gallery-scroll 60s linear infinite; }
+  .gallery:hover .gallery-track { animation-play-state: paused; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery { overflow-x: auto; }
+  .gallery-set[aria-hidden="true"] { display: none; }
+}
+
+@keyframes gallery-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 46rem) {
+  .gallery img { height: 8.5rem; }
+}
+
 /* ---------- Narrow ---------- */
 @media (max-width: 46rem) {
   .intro,
@@ -302,6 +350,7 @@ li { margin-bottom: 0.2rem; }
   .intro { padding: 1.5rem 0 2rem; }
 
   section { padding: 1.5rem 0; }
+  .gallery { display: none; }
 
   /* Keep a single entry whole rather than a whole section. A section that
      outgrows the page cannot be kept together, and asking for it strands a
